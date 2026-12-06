@@ -18,6 +18,10 @@ include(FetchContent)
 set(BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
 set(BUILD_GAMES OFF CACHE BOOL "" FORCE)
 
+if(EMSCRIPTEN)
+    set(PLATFORM "Web" CACHE STRING "" FORCE)
+endif()
+
 FetchContent_Declare(
     raylib
     URL https://github.com/raysan5/raylib/archive/refs/tags/5.5.tar.gz
@@ -36,6 +40,18 @@ endif()
 add_executable(hexasort ${SOURCES})
 
 target_link_libraries(hexasort PRIVATE raylib)
+
+if(EMSCRIPTEN)
+    set_target_properties(hexasort PROPERTIES
+        OUTPUT_NAME "index"
+        SUFFIX ".html"
+    )
+    target_link_options(hexasort PRIVATE
+        "-sUSE_GLFW=3"
+        "-sALLOW_MEMORY_GROWTH=1"
+        "--shell-file" "${CMAKE_CURRENT_SOURCE_DIR}/web/shell.html"
+    )
+endif()
 
 if(MINGW)
     target_compile_options(hexasort PRIVATE -Wall)

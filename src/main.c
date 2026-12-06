@@ -6,6 +6,10 @@
 #include "raymath.h"
 #include "rcamera.h"
 
+#if defined(__EMSCRIPTEN__)
+#include <emscripten/emscripten.h>
+#endif
+
 #define BLOCKTYPE 0
 #define HUCRETYPE 1
 #define BASETYPE 2
@@ -495,25 +499,9 @@ void StartGame(Camera camera) {
     EndMode3D();
 }
 
-int main() {
-    srand(time(NULL));
-    // Raylib penceresini oluşturun
-    InitWindow(screenWidth, screenHeight, "2D-3D Geçiş");
-    ToggleFullscreen();
+static Camera camera = { 0 };
 
-    // Kamera tanımla
-    Camera camera = { 0 };
-    camera.position = (Vector3){ 9.0f, 15.0f, 18.0f }; // Camera position
-    camera.target = (Vector3){ 9.0f, -5.0f, 4.0f };      // Camera looking at point
-    camera.up = (Vector3){ 0.0f, 1.0f, 0.0f };          // Camera up vector (rotation towards target)
-    camera.fovy = 50.0f;                                // Camera field-of-view Y
-    camera.projection = CAMERA_PERSPECTIVE;
-                // Perspektif projeksiyon
-
-    SetTargetFPS(144); // Kare hızı sınırlama
-
-    // Ana oyun döngüsü
-    while (!WindowShouldClose()) {
+static void UpdateDrawFrame(void) {
         // Başlat butonuna tıklanırsa
         if (IsMouseButtonPressed(MOUSE_LEFT_BUTTON)) {
             Vector2 mousePoint = GetMousePosition();
@@ -703,7 +691,34 @@ int main() {
         }
 
         EndDrawing();
+}
+
+int main() {
+    srand(time(NULL));
+    // Raylib penceresini oluşturun
+    InitWindow(screenWidth, screenHeight, "Hexasort 3D");
+#if !defined(__EMSCRIPTEN__)
+    ToggleFullscreen();
+#endif
+
+    // Kamera tanımla
+    camera.position = (Vector3){ 9.0f, 15.0f, 18.0f }; // Camera position
+    camera.target = (Vector3){ 9.0f, -5.0f, 4.0f };      // Camera looking at point
+    camera.up = (Vector3){ 0.0f, 1.0f, 0.0f };          // Camera up vector (rotation towards target)
+    camera.fovy = 50.0f;                                // Camera field-of-view Y
+    camera.projection = CAMERA_PERSPECTIVE;
+                // Perspektif projeksiyon
+
+#if defined(__EMSCRIPTEN__)
+    emscripten_set_main_loop(UpdateDrawFrame, 0, 1);
+#else
+    SetTargetFPS(144); // Kare hızı sınırlama
+
+    // Ana oyun döngüsü
+    while (!WindowShouldClose()) {
+        UpdateDrawFrame();
     }
+#endif
 
     // Raylib penceresini kapat
     CloseWindow();

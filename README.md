@@ -6,10 +6,18 @@
   <img src="assets/screenshots/in-game.png" alt="Hexasort 3D Gameplay" width="720">
 </p>
 
+<p align="center">
+  <a href="https://muzaffermut.github.io/hexasort-3d-c-raylib/">
+    <img src="https://img.shields.io/badge/%E2%96%B6_PLAY_LIVE_DEMO-In_Browser_(No_Download)-2ea44f?style=for-the-badge" alt="Play Live Demo in Browser">
+  </a>
+  <br>
+  <sub>No installation or download required — runs directly in your browser via WebAssembly. (<a href="https://muzaffermut.github.io/hexasort-3d-c-raylib/">Open Demo</a>)</sub>
+</p>
+
 ## About the Project & Motivation
 When I started building this 3D Hexa Sort game using **C** and **Raylib**, my goal was never to create a visually or logically flawless commercial product. My primary motivation was to explore the raw capabilities of C and put my **Data Structures** knowledge—specifically `structs`, **manual memory management**, **pointers**, **sorting**, and **listing**—into real-world practice.
 
-This entire codebase was written **100% by hand without any AI assistance**. It represents a Computer Engineering student's hands-on attempt to build a custom, pseudo-Object-Oriented architecture in a procedural language from the ground up.
+The core game logic and C architecture were written **100% by hand without any AI assistance**. It represents a Computer Engineering student's hands-on attempt to build a custom, pseudo-Object-Oriented architecture in a procedural language from the ground up. *(Note: CMake packaging, repository structure, and the WebAssembly/GitHub Pages wrapper were added later for publishing.)*
 
 ### Technical Challenges & Learnings
 * **Memory Management & Pointer Architecture:** The biggest challenge was optimizing memory allocation and designing the `struct` hierarchies and pointer connections needed to access and manipulate game states reliably. It was a tough process—one that had me knocking on my university professor's door multiple times—but the experience I gained in understanding how memory behaves under the hood was well worth it.
@@ -50,6 +58,8 @@ The game is currently playable on its default map with core mechanics intact:
 
 ## How to Play & Controls
 
+> **Note:** In-game UI labels and status messages are partially in Turkish (e.g., `KOLAY` = Easy, `ZOR` = Hard, `LOBIYE DON` = Return to Lobby).
+
 1. On the start screen, choose **KOLAY** (Easy - 5 colors) or **ZOR** (Hard - 6 colors).
 2. **Left Click** a stack in the bottom slots (`Baseler`), then **Left Click** an empty hexagon cell on the board to place it.
 3. Adjacent cells with matching top colors automatically merge their blocks together.
@@ -61,14 +71,6 @@ The game is currently playable on its default map with core mechanics intact:
 | **Left Click** | Select block stack / base or target cell |
 | **Right Click** | Toggle free 3D camera mode |
 | **ESC** | Exit game |
-
-### Developer / Debug Shortcuts
-*(Left in the build for quick testing)*
-| Input | Action |
-| :--- | :--- |
-| **F** | Spawn new objects |
-| **Y** | Refill the first two bases |
-| **M** | Trigger the Game Over (Lose) screen |
 
 ---
 
@@ -89,6 +91,8 @@ Gameplay rules and display constants can be customized at the top of [src/main.c
 ---
 
 ## Build & Run
+
+> **Just want to play without building?** Try the **[live browser demo](https://muzaffermut.github.io/hexasort-3d-c-raylib/)** (no download required) or download the standalone Windows binary from [Releases](https://github.com/MuzafferMut/hexasort-3d-c-raylib/releases).
 
 ### Requirements
 * A C compiler (`GCC` / `MinGW-w64`, `Clang`, or `MSVC`)
@@ -111,7 +115,10 @@ cmake --build build
 
 ## Project Structure
 ```text
-Hexasort-3d-c/
+hexasort-3d-c-raylib/
+├── .github/
+│   └── workflows/
+│       └── deploy-web.yml
 ├── assets/
 │   ├── screenshots/
 │   │   ├── in-game.png
@@ -121,6 +128,8 @@ Hexasort-3d-c/
 │   └── resource.rc
 ├── src/
 │   └── main.c
+├── web/
+│   └── shell.html
 ├── CMakeLists.txt
 ├── .gitignore
 ├── LICENSE
@@ -131,10 +140,12 @@ Hexasort-3d-c/
 
 ## 🇹🇷 Türkçe
 
+> 🎮 **İndirmeden ve kurulum yapmadan doğrudan tarayıcıda oyna:** **[Canlı Web Demosunu Aç](https://muzaffermut.github.io/hexasort-3d-c-raylib/)** *(veya [Releases](https://github.com/MuzafferMut/hexasort-3d-c-raylib/releases) bölümünden hazır Windows `.exe` sürümünü indir)*
+
 ### Proje Hakkında ve Motivasyon
 **C dili** ve **Raylib (v5.5)** kullanarak geliştirdiğim bu 3 boyutlu altıgen blok sıralama (Hexa Sort) oyununu yaparken görsel veya mantıksal olarak kusursuz bir ürün ortaya çıkarmak gibi bir amacım yoktu. Asıl motivasyonum C dilinin imkanlarını tecrübe etmek; üniversitedeki **Veri Yapıları (Data Structures)** dersinden edindiğim `struct`, **bellek yönetimi**, **pointer bağlantıları**, **sorting** ve **listing** bilgimi pratiğe döküp geliştirmekti.
 
-Bu proje **hiçbir yapay zeka (AI) desteği alınmadan, tamamen elle yazılmıştır.** Bir yazılım öğrencisinin prosedürel bir dilde kendi "Object-Oriented" benzeri mimarisini sıfırdan kurma girişimidir.
+Oyunun çekirdek mantığı ve C mimarisi **hiçbir yapay zeka (AI) desteği alınmadan, tamamen elle yazılmıştır.** Bir yazılım öğrencisinin prosedürel bir dilde kendi "Object-Oriented" benzeri mimarisini sıfırdan kurma girişimidir. *(Not: CMake paketlemesi, klasör düzeni ve WebAssembly/GitHub Pages uyarlaması yalnızca yayınlama aşamasında eklenmiştir.)*
 
 ### Teknik Zorluklar ve Kazanımlar
 * **Bellek Yönetimi ve Pointer Mimarisi:** Teknik tarafta beni en çok zorlayan kısım bellek yönetiminin kusursuz çalışması ve bellekteki verilere ulaşabilmek için gerekli `struct` yapıları ile pointer bağlantılarını kurmaktı. Üniversite hocamın kapısını defalarca çalmama sebep olan bu süreç, işin mutfağını öğrenmem açısından bana çok büyük bir tecrübe kazandırdı.
@@ -165,9 +176,6 @@ Oyun şu an mevcut haritada temel kurallarıyla oynanabilir durumda:
 | **Sol Tık** | Blok grubu / taban veya hedef hücre seçimi |
 | **Sağ Tık** | Serbest 3D kamera modunu aç / kapat |
 | **ESC** | Oyundan çık |
-| **F** *(Geliştirici)* | Yeni nesneler oluştur |
-| **Y** *(Geliştirici)* | İlk iki tabanı yeniden doldur |
-| **M** *(Geliştirici)* | Kaybetme ekranını tetikle |
 
 ### Yapılandırma / Oyun Ayarları (`src/main.c`)
 Oyunun kurallarını ve pencere ayarlarını [src/main.c](src/main.c) dosyasının üst kısmından değiştirebilirsiniz:
